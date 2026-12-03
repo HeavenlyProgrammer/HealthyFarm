@@ -1,11 +1,11 @@
 import crypto from 'node:crypto';
 import { Router } from 'express';
 import { z } from 'zod';
-import { requireAuth, requireRole, type AuthenticatedRequest } from '../auth/middleware.ts';
-import type { Db, QueryClient } from '../db/database.ts';
-import { AppError } from '../http/errors.ts';
-import { validate } from '../http/validate.ts';
-import type { BodyPart, Label, Level } from '../vision/policy.ts';
+import { requireAuth, requireRole, type AuthenticatedRequest } from '../auth/middleware.js';
+import type { Db, QueryClient } from '../db/database.js';
+import { AppError } from '../http/errors.js';
+import { validate } from '../http/validate.js';
+import type { BodyPart, Label, Level } from '../vision/policy.js';
 
 export interface ReferralDto {
   id: string;

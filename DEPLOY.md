@@ -17,7 +17,7 @@ Aplikasi **Smart Livestock** mendukung mode lokal (SQLite + penyimpanan lokal) d
 ## 2. Deploy ke Vercel
 
 1. Push repositori ini ke GitHub/GitLab/Bitbucket, lalu impor ke **Vercel**.
-2. Vercel otomatis membaca `vercel.json` (`buildCommand: npm run build`, `outputDirectory: dist`, fungsi `/api/index.mjs`).
+2. Vercel otomatis membaca `vercel.json` (`buildCommand: npm run build`, `outputDirectory: dist`, fungsi `/api/index.ts`).
 3. Tambahkan **Environment Variables** di Vercel Project Settings:
    - `GEMINI_API_KEY` (atau `VISION_API_KEY`) — API key Gemini untuk analisis foto ternak
    - `JWT_SECRET` — string acak minimal 32 karakter agar sesi login tetap valid antar cold start

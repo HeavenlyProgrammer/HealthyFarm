@@ -3,11 +3,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import express from 'express';
 import { createServer as createViteServer } from 'vite';
-import { createApiApp } from './server/app.ts';
-import { loadConfig } from './server/config.ts';
-import { openDatabase } from './server/db/database.ts';
-import { createPhotoStore } from './server/scans/photoStore.ts';
-import { seed } from './server/seed.ts';
+import { createApiApp } from './server/app.js';
+import { loadConfig } from './server/config.js';
+import { openDatabase } from './server/db/database.js';
+import { createPhotoStore } from './server/scans/photoStore.js';
+import { seed } from './server/seed.js';
 
 async function startServer() {
   const config = loadConfig();

@@ -1,16 +1,16 @@
 import express from 'express';
-import { createAdminRouter } from './admin/routes.ts';
-import { createAuthRouter } from './auth/routes.ts';
-import { loadConfig, type AppConfig } from './config.ts';
-import { createCowsRouter } from './cows/routes.ts';
-import type { Db } from './db/database.ts';
-import { errorHandler } from './http/errors.ts';
-import { createQuotaRouter } from './quota/routes.ts';
-import { createReferralsRouter } from './referrals/routes.ts';
-import { createPhotoStore, type PhotoStore } from './scans/photoStore.ts';
-import { createScansRouter } from './scans/routes.ts';
-import { createVaccinationsRouter } from './vaccinations/routes.ts';
-import { GeminiClassifier, type Classifier } from './vision/classifier.ts';
+import { createAdminRouter } from './admin/routes.js';
+import { createAuthRouter } from './auth/routes.js';
+import { loadConfig, type AppConfig } from './config.js';
+import { createCowsRouter } from './cows/routes.js';
+import type { Db } from './db/database.js';
+import { errorHandler } from './http/errors.js';
+import { createQuotaRouter } from './quota/routes.js';
+import { createReferralsRouter } from './referrals/routes.js';
+import { createPhotoStore, type PhotoStore } from './scans/photoStore.js';
+import { createScansRouter } from './scans/routes.js';
+import { createVaccinationsRouter } from './vaccinations/routes.js';
+import { GeminiClassifier, type Classifier } from './vision/classifier.js';
 
 export interface CreateAppOptions {
   db: Db;

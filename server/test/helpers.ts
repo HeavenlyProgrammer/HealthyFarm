@@ -1,11 +1,11 @@
 import crypto from 'node:crypto';
 import bcrypt from 'bcryptjs';
-import { createApiApp } from '../app.ts';
-import { signToken, type UserRole } from '../auth/token.ts';
-import { resetDb, type Db } from '../db/database.ts';
-import { openSqliteDatabase } from '../db/sqlite.ts';
-import { MemoryPhotoStore } from '../scans/photoStore.ts';
-import { FakeClassifier } from '../vision/classifier.ts';
+import { createApiApp } from '../app.js';
+import { signToken, type UserRole } from '../auth/token.js';
+import { resetDb, type Db } from '../db/database.js';
+import { openSqliteDatabase } from '../db/sqlite.js';
+import { MemoryPhotoStore } from '../scans/photoStore.js';
+import { FakeClassifier } from '../vision/classifier.js';
 
 export const TEST_SECRET = 'test-jwt-secret';
 

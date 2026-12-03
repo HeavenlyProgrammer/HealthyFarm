@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
-import { jakartaMonthBounds, type Db } from '../db/database.ts';
-import { AppError } from '../http/errors.ts';
-import type { BodyPart, PolicyResult } from '../vision/policy.ts';
+import { jakartaMonthBounds, type Db } from '../db/database.js';
+import { AppError } from '../http/errors.js';
+import type { BodyPart, PolicyResult } from '../vision/policy.js';
 
 export interface QuotaDto {
   used: number;

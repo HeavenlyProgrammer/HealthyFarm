@@ -1,8 +1,8 @@
 import { Router } from 'express';
-import { requireAuth, requireRole, type AuthenticatedRequest } from '../auth/middleware.ts';
-import { toUserDto, type UserRow } from '../auth/routes.ts';
-import type { Db } from '../db/database.ts';
-import { getQuota } from './service.ts';
+import { requireAuth, requireRole, type AuthenticatedRequest } from '../auth/middleware.js';
+import { toUserDto, type UserRow } from '../auth/routes.js';
+import type { Db } from '../db/database.js';
+import { getQuota } from './service.js';
 
 export function createQuotaRouter(opts: {
   db: Db;

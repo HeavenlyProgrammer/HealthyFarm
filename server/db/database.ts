@@ -1,4 +1,4 @@
-import type { Db, QueryClient } from './client.ts';
+import type { Db, QueryClient } from './client.js';
 
 export type { Db, QueryClient };
 
@@ -8,10 +8,10 @@ export async function openDatabase(opts: {
   isVercel?: boolean;
 }): Promise<Db> {
   if (opts.databaseUrl) {
-    const { openPostgresDatabase } = await import('./postgres.ts');
+    const { openPostgresDatabase } = await import('./postgres.js');
     return openPostgresDatabase(opts.databaseUrl, { isVercel: opts.isVercel });
   }
-  const { openSqliteDatabase } = await import('./sqlite.ts');
+  const { openSqliteDatabase } = await import('./sqlite.js');
   return openSqliteDatabase(opts.sqlitePath ?? './data/smart_livestock.db');
 }
 

@@ -2,8 +2,8 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import type { SQLInputValue } from 'node:sqlite';
-import type { Db, QueryClient } from './client.ts';
-import { SQLITE_SCHEMA_SQL } from './schema.ts';
+import type { Db, QueryClient } from './client.js';
+import { SQLITE_SCHEMA_SQL } from './schema.js';
 
 function toSqliteParams(params: unknown[]): SQLInputValue[] {
   return params.map((p) => {

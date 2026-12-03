@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import type { AppConfig } from '../config.ts';
+import type { AppConfig } from '../config.js';
 
 export type AllowedImageMime = 'image/jpeg' | 'image/png' | 'image/webp';
 

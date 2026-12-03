@@ -1,9 +1,9 @@
 import crypto from 'node:crypto';
 import zlib from 'node:zlib';
 import bcrypt from 'bcryptjs';
-import { jakartaDateString, type Db } from './db/database.ts';
-import type { PhotoStore } from './scans/photoStore.ts';
-import { ADVICE, type BodyPart, type Label, type Level } from './vision/policy.ts';
+import { jakartaDateString, type Db } from './db/database.js';
+import type { PhotoStore } from './scans/photoStore.js';
+import { ADVICE, type BodyPart, type Label, type Level } from './vision/policy.js';
 
 function crc32(buf: Buffer): number {
   let c = 0xffffffff;
@@ -518,9 +518,9 @@ export async function seed(db: Db, photoStore: PhotoStore): Promise<void> {
 
 const isMain = process.argv[1]?.endsWith('seed.ts');
 if (isMain) {
-  const { loadConfig } = await import('./config.ts');
-  const { openDatabase } = await import('./db/database.ts');
-  const { createPhotoStore } = await import('./scans/photoStore.ts');
+  const { loadConfig } = await import('./config.js');
+  const { openDatabase } = await import('./db/database.js');
+  const { createPhotoStore } = await import('./scans/photoStore.js');
 
   const cfg = loadConfig();
   const db = await openDatabase({

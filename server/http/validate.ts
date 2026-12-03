@@ -1,6 +1,6 @@
 import type { NextFunction, Request, RequestHandler, Response } from 'express';
 import type { ZodType } from 'zod';
-import { AppError } from './errors.ts';
+import { AppError } from './errors.js';
 
 export function validate<T>(
   schema: ZodType<T>,

@@ -1,6 +1,6 @@
 import type { NextFunction, Request, RequestHandler, Response } from 'express';
-import { AppError } from '../http/errors.ts';
-import { verifyToken, type UserRole } from './token.ts';
+import { AppError } from '../http/errors.js';
+import { verifyToken, type UserRole } from './token.js';
 
 export interface AuthenticatedRequest extends Request {
   user?: {

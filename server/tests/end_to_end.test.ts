@@ -1,11 +1,11 @@
 import request from 'supertest';
 import { describe, expect, test } from 'vitest';
-import { jakartaDateString } from '../db/database.ts';
-import { getQuota, reserveScan } from '../quota/service.ts';
-import { seed } from '../seed.ts';
-import { createTestContext, createTestUser, makeJpegBuffer } from '../test/helpers.ts';
-import { VisionError } from '../vision/classifier.ts';
-import { DISCLAIMER } from '../vision/policy.ts';
+import { jakartaDateString } from '../db/database.js';
+import { getQuota, reserveScan } from '../quota/service.js';
+import { seed } from '../seed.js';
+import { createTestContext, createTestUser, makeJpegBuffer } from '../test/helpers.js';
+import { VisionError } from '../vision/classifier.js';
+import { DISCLAIMER } from '../vision/policy.js';
 
 describe('quota, scans, vaccinations, referrals, admin & seed end-to-end', () => {
   test('kuota 3/bulan Asia/Jakarta + batas 23:30 WIB akhir bulan vs 00:10 WIB bulan baru', async () => {

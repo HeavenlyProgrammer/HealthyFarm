@@ -3,11 +3,11 @@ import bcrypt from 'bcryptjs';
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
 import { z } from 'zod';
-import type { Db } from '../db/database.ts';
-import { AppError } from '../http/errors.ts';
-import { validate } from '../http/validate.ts';
-import { requireAuth, type AuthenticatedRequest } from './middleware.ts';
-import { signToken, type UserRole } from './token.ts';
+import type { Db } from '../db/database.js';
+import { AppError } from '../http/errors.js';
+import { validate } from '../http/validate.js';
+import { requireAuth, type AuthenticatedRequest } from './middleware.js';
+import { signToken, type UserRole } from './token.js';
 
 export interface UserRow {
   id: string;

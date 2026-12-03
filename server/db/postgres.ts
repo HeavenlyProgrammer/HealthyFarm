@@ -1,6 +1,6 @@
 import { Pool, type PoolClient } from 'pg';
-import { translatePlaceholders, type Db, type QueryClient } from './client.ts';
-import { POSTGRES_SCHEMA_SQL } from './schema.ts';
+import { translatePlaceholders, type Db, type QueryClient } from './client.js';
+import { POSTGRES_SCHEMA_SQL } from './schema.js';
 
 function shouldUseSsl(connectionString: string): boolean {
   try {

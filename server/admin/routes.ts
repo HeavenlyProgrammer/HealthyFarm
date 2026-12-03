@@ -1,7 +1,7 @@
 import { Router } from 'express';
-import { requireAuth, requireRole } from '../auth/middleware.ts';
-import type { Db } from '../db/database.ts';
-import type { Label, Level } from '../vision/policy.ts';
+import { requireAuth, requireRole } from '../auth/middleware.js';
+import type { Db } from '../db/database.js';
+import type { Label, Level } from '../vision/policy.js';
 
 export function createAdminRouter(opts: { db: Db; jwtSecret: string }): Router {
   const router = Router();

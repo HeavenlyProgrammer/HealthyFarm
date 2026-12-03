@@ -1,6 +1,6 @@
 import { GoogleGenAI, Type } from '@google/genai';
 import { z } from 'zod';
-import type { BodyPart, RawResult } from './policy.ts';
+import type { BodyPart, RawResult } from './policy.js';
 
 export class VisionError extends Error {
   constructor(message: string) {

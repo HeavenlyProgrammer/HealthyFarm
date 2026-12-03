@@ -1,11 +1,11 @@
 import { Router } from 'express';
 import multer from 'multer';
-import { requireAuth, requireRole, type AuthenticatedRequest } from '../auth/middleware.ts';
-import { findOwnedCow } from '../cows/routes.ts';
-import type { Db, QueryClient } from '../db/database.ts';
-import { AppError } from '../http/errors.ts';
-import { finalizeScan, releaseScan, reserveScan } from '../quota/service.ts';
-import { VisionError, type Classifier } from '../vision/classifier.ts';
+import { requireAuth, requireRole, type AuthenticatedRequest } from '../auth/middleware.js';
+import { findOwnedCow } from '../cows/routes.js';
+import type { Db, QueryClient } from '../db/database.js';
+import { AppError } from '../http/errors.js';
+import { finalizeScan, releaseScan, reserveScan } from '../quota/service.js';
+import { VisionError, type Classifier } from '../vision/classifier.js';
 import {
   aggregate,
   applyPolicy,
@@ -13,8 +13,8 @@ import {
   type BodyPart,
   type Label,
   type Level,
-} from '../vision/policy.ts';
-import { detectImageMime, type AllowedImageMime, type PhotoStore } from './photoStore.ts';
+} from '../vision/policy.js';
+import { detectImageMime, type AllowedImageMime, type PhotoStore } from './photoStore.js';
 
 export interface ScanDto {
   id: string;

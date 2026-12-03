@@ -1,11 +1,11 @@
 import crypto from 'node:crypto';
 import { Router } from 'express';
 import { z } from 'zod';
-import { requireAuth, requireRole, type AuthenticatedRequest } from '../auth/middleware.ts';
-import { findOwnedCow } from '../cows/routes.ts';
-import { jakartaDateString, type Db } from '../db/database.ts';
-import { AppError } from '../http/errors.ts';
-import { validate } from '../http/validate.ts';
+import { requireAuth, requireRole, type AuthenticatedRequest } from '../auth/middleware.js';
+import { findOwnedCow } from '../cows/routes.js';
+import { jakartaDateString, type Db } from '../db/database.js';
+import { AppError } from '../http/errors.js';
+import { validate } from '../http/validate.js';
 
 export interface VaccinationDto {
   id: string;

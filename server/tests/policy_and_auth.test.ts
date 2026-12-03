@@ -1,10 +1,10 @@
 import request from 'supertest';
 import { describe, expect, test } from 'vitest';
-import { loadConfig } from '../config.ts';
-import { translatePlaceholders } from '../db/client.ts';
-import { createPhotoStore, LocalDiskPhotoStore, SupabasePhotoStore } from '../scans/photoStore.ts';
-import { createTestContext, createTestUser } from '../test/helpers.ts';
-import { ADVICE, aggregate, applyPolicy } from '../vision/policy.ts';
+import { loadConfig } from '../config.js';
+import { translatePlaceholders } from '../db/client.js';
+import { createPhotoStore, LocalDiskPhotoStore, SupabasePhotoStore } from '../scans/photoStore.js';
+import { createTestContext, createTestUser } from '../test/helpers.js';
+import { ADVICE, aggregate, applyPolicy } from '../vision/policy.js';
 
 describe('vision policy & aggregation', () => {
   test.each([
