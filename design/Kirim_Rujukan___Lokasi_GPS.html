@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kirim Rujukan &amp; Lokasi GPS — Smart Livestock</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="70de7a024d264aa4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mint-primary': '#4EE29A',
+        'on-mint-primary': '#0F2A3D',
+        'mint-emerald': '#2ECC71',
+        'mint-soft': '#E6F9F0',
+        'on-mint-soft': '#005231',
+        'navy-primary': '#0F2A3D',
+        'on-navy-primary': '#FFFFFF',
+        'navy-muted': '#95AEC6',
+        'cream-banner': '#F2F6E8',
+        'on-cream-banner': '#1A202C',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A202C',
+        'on-surface-muted': '#5B5F5F',
+        'surface-canvas': '#F4F7F6',
+        'surface-container-low': '#EEF1F0',
+        'surface-container': '#E0E3E2',
+        'outline': '#8E9191',
+        'outline-variant': '#E0E3E2',
+        'success': '#008955',
+        'on-success': '#070707',
+        'success-container': '#E6F9F0',
+        'on-success-container': '#005231',
+        'warning': '#B56100',
+        'on-warning': '#060606',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#6E3900',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'page-x': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '120ms',
+        'sheet-enter': '240ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'sheet-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Red+Hat+Mono:wght@500&amp;family=Wix+Madefor+Display:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+  <div class="max-w-[360px] mx-auto min-h-screen bg-surface-canvas flex flex-col justify-between relative overflow-hidden">
+
+    <!-- Full-Bleed Pastel Vector Map Area -->
+    <div class="relative flex-1 min-h-[380px] bg-surface-container-low overflow-hidden">
+      <!-- Clean Pastel OpenStreetMap-style Vector Map SVG -->
+      <svg viewBox="0 0 360 440" class="w-full h-full object-cover absolute inset-0" aria-label="Peta rute dari lokasi kandang ke klinik dokter hewan">
+        <rect width="360" height="440" fill="#E9EEF2"></rect>
+        <!-- Soft Green Park / Field Blocks -->
+        <path d="M0,40 L110,40 L130,130 L0,150 Z" fill="#DDECE3"></path>
+        <path d="M240,210 L360,180 L360,340 L210,320 Z" fill="#DDECE3"></path>
+        <!-- Secondary Roads -->
+        <path d="M-10,90 L370,60" stroke="#FFFFFF" stroke-width="8" fill="none"></path>
+        <path d="M-10,210 L370,170" stroke="#FFFFFF" stroke-width="10" fill="none"></path>
+        <path d="M-10,310 L370,290" stroke="#FFFFFF" stroke-width="7" fill="none"></path>
+        <path d="M85,-10 L115,450" stroke="#FFFFFF" stroke-width="8" fill="none"></path>
+        <path d="M210,-10 L185,450" stroke="#FFFFFF" stroke-width="10" fill="none"></path>
+        <path d="M300,-10 L275,450" stroke="#FFFFFF" stroke-width="6" fill="none"></path>
+        <!-- Dashed Green Route Line -->
+        <path d="M108,265 L196,245 L196,178 L252,140" stroke="#2ECC71" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round" fill="none"></path>
+      </svg>
+
+      <!-- Top Overlay Header -->
+      <header class="relative z-10 px-page-x pt-lg flex items-center justify-between">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Kembali" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface text-on-surface shadow-sm transition-transform duration-tap-feedback active:scale-95">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chevron_left</span>
+        </button>
+
+        <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface bg-surface px-lg py-xs rounded-full shadow-sm">
+          Kirim Rujukan
+        </h1>
+
+        <div class="w-11" aria-hidden="true"></div>
+      </header>
+
+      <!-- Vet Clinic Pin (Top Right) -->
+      <div class="absolute top-[112px] right-[72px] z-10 flex flex-col items-center">
+        <div class="w-10 h-10 rounded-full bg-mint-primary text-on-mint-primary flex items-center justify-center shadow-md border-2 border-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_hospital</span>
+        </div>
+        <span data-design-text-token="label-sm" class="text-label-sm bg-surface text-on-surface px-sm py-xs rounded-full shadow-sm mt-xs">Klinik Puskeswan</span>
+      </div>
+
+      <!-- Farmer Barn Pin Card (Middle Left) -->
+      <div class="absolute top-[220px] left-[28px] z-10 flex items-center gap-sm bg-surface rounded-md p-sm shadow-md max-w-[210px]">
+        <div class="w-9 h-9 rounded-full bg-navy-primary text-on-navy-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="label-md" class="text-label-md text-on-surface leading-tight">Lokasi Kandang</span>
+          <span data-design-text-token="label-sm" class="text-label-sm text-on-mint-soft">Koordinat GPS Aktif</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Vet Card + Dark Navy Bottom Sheet -->
+    <div class="relative z-20 -mt-lg flex flex-col">
+      <!-- Floating White Vet Card -->
+      <div class="px-page-x mb-md">
+        <div class="bg-surface rounded-xl p-md shadow-md flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-md min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAF4zm31PDUSs39IrANzTCQe5TqtE2aUW4rY5r7_dmrmRtNCFUv4h5qGDRAWqx0glnry7S-FWkR6RMWGcb0J3iA7pY01KK3hZ0A38C2Sb4VKKh6MenS71zDqTj6zyg172srBu0M8pM-Q0_l4rVEMIDxUjao-p_DF4cKbMzatWNWuISxCeQar1SD_3TDGBkXHOv6CAf9dMFNTJIMh281E1v_rQGDUkQVzqmOvLcRaFvGicVO" alt="Drh. Hendra Wijaya" class="w-11 h-11 rounded-full object-cover shrink-0" data-stitch-original-src="c3bafaea3aac661d===../../images/vet_avatar.jpg">
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface leading-tight">Drh. Hendra Wijaya</span>
+              <span data-design-text-token="label-sm" class="text-label-sm text-on-mint-soft">(Siaga) • 2,4 km</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-sm shrink-0">
+            <button type="button" aria-label="Kirim pesan ke Dokter Hewan" class="w-10 h-10 rounded-full bg-mint-primary text-on-mint-primary flex items-center justify-center transition-transform duration-tap-feedback active:scale-95">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat_bubble</span>
+            </button>
+            <button type="button" aria-label="Telepon Dokter Hewan" class="w-10 h-10 rounded-full bg-mint-primary text-on-mint-primary flex items-center justify-center transition-transform duration-tap-feedback active:scale-95">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">call</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dark Navy Bottom Sheet -->
+      <section aria-label="Detail Lokasi dan Persetujuan" class="bg-navy-primary text-on-navy-primary rounded-t-2xl px-page-x pt-xl pb-xl flex flex-col gap-lg">
+        <!-- Row 1: GPS Coordinates -->
+        <div class="flex items-start gap-md">
+          <span class="w-10 h-10 rounded-full bg-mint-soft text-on-mint-soft flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">my_location</span>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-md" class="text-label-md text-navy-muted">Koordinat GPS Terkunci</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-navy-primary tabular-nums">-6.9147, 111.8832 (Otomatis)</span>
+          </div>
+        </div>
+
+        <!-- Row 2: Location Note -->
+        <div class="flex items-start gap-md">
+          <span class="w-10 h-10 rounded-full bg-mint-soft text-on-mint-soft flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">location_on</span>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-md" class="text-label-md text-navy-muted">Patokan Lokasi</span>
+            <span data-design-text-token="body-md" class="text-body-md text-on-navy-primary">Kandang Utara, Desa Sumbermakmur</span>
+          </div>
+        </div>
+
+        <!-- Mandatory Consent Checkbox -->
+        <label class="flex items-center gap-md cursor-pointer select-none">
+          <input type="checkbox" checked class="w-5 h-5 rounded-sm border-0 bg-mint-primary text-on-mint-primary focus:ring-mint-primary shrink-0">
+          <span data-design-text-token="body-sm" class="text-body-sm text-on-navy-primary text-pretty">
+            Saya setuju foto dan lokasi dibagikan ke dokter hewan
+          </span>
+        </label>
+
+        <!-- Full-Width Mint Green CTA -->
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center min-h-[52px] px-xl py-md rounded-full bg-mint-primary text-on-mint-primary font-headline transition-colors duration-tap-feedback hover:bg-mint-emerald">
+          <span data-design-text-token="label-lg" class="text-label-lg">Kirim Rujukan Sekarang</span>
+        </button>
+      </section>
+    </div>
+
+  </div>
+
+
+</body></html>

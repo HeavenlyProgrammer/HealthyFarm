@@ -1,0 +1,188 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tambah Sapi (/sapi/baru) — Smart Livestock</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="70de7a024d264aa4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mint-primary': '#4EE29A',
+        'on-mint-primary': '#0F2A3D',
+        'mint-emerald': '#2ECC71',
+        'mint-soft': '#E6F9F0',
+        'on-mint-soft': '#005231',
+        'navy-primary': '#0F2A3D',
+        'on-navy-primary': '#FFFFFF',
+        'navy-muted': '#95AEC6',
+        'cream-banner': '#F2F6E8',
+        'on-cream-banner': '#1A202C',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A202C',
+        'on-surface-muted': '#5B5F5F',
+        'surface-canvas': '#F4F7F6',
+        'surface-container-low': '#EEF1F0',
+        'surface-container': '#E0E3E2',
+        'outline': '#8E9191',
+        'outline-variant': '#E0E3E2',
+        'success': '#008955',
+        'on-success': '#070707',
+        'success-container': '#E6F9F0',
+        'on-success-container': '#005231',
+        'warning': '#B56100',
+        'on-warning': '#060606',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#6E3900',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'page-x': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '120ms',
+        'sheet-enter': '240ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'sheet-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Red+Hat+Mono:wght@500&amp;family=Wix+Madefor+Display:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+  <div class="max-w-[360px] mx-auto min-h-screen bg-surface-canvas flex flex-col justify-between pb-[100px]">
+
+    <!-- Top Header -->
+    <header class="px-page-x pt-lg pb-md flex items-center justify-between gap-sm">
+      <!-- COMPONENT: button-icon -->
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Kembali ke Beranda" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline-variant text-on-surface transition-transform duration-tap-feedback active:scale-95">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chevron_left</span>
+      </button>
+
+      <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Tambah Sapi Baru</h1>
+
+      <div class="w-11" aria-hidden="true"></div>
+    </header>
+
+    <main class="px-page-x flex flex-col gap-lg flex-1">
+
+      <!-- Intro Barn Banner -->
+      <section class="bg-mint-soft text-on-mint-soft rounded-xl p-md flex items-center gap-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrA9Sda2SbeHy4bHKVLCyGswppk-8iOOuRREZwsIo6Nc84_OCAEpRF5byGzVZKZ4tlM2sKvNx8UCRAAHMn3P-fxrK7OPseoEeEhOW5SfF-VMBECtxF-AVk6DpIFGknI1LgjBeGhnuj7TFYWLMFb0lXHRO23gd3Q61PrV4mbyImRVm3wkK8ydEjldbGuERQU3r21CPf8Kb-2RU78CiQofL7MPm3vb_nN4SXD2CNgtO22kn0BqDgyWKKwV" alt="Ilustrasi kandang sapi" class="w-14 h-14 rounded-md object-cover shrink-0" data-stitch-original-src="85fdc9b9c225b157===../../images/illus_add_barn.jpg">
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-mint-soft">Catat Ternak Anda</span>
+          <span data-design-text-token="body-sm" class="text-body-sm text-on-mint-soft">Data sapi membantu memantau riwayat pindai dan jadwal vaksin.</span>
+        </div>
+      </section>
+
+      <!-- Form Card -->
+      <form class="bg-surface rounded-xl p-lg flex flex-col gap-lg">
+        <!-- Nama / Kode Sapi -->
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="text-label-md text-on-surface">Nama / Kode Sapi</span>
+          <input type="text" value="Sapi Limousin #03" placeholder="Contoh: Sapi Limousin #03" class="w-full min-h-[48px] rounded-md bg-surface-canvas border border-outline-variant px-md text-body-md text-on-surface focus:border-navy-primary focus:ring-navy-primary">
+        </label>
+
+        <!-- Jenis / Ras Sapi -->
+        <div class="flex flex-col gap-sm">
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="text-label-md text-on-surface">Jenis / Ras Sapi</span>
+            <input type="text" value="Limousin" placeholder="Contoh: Limousin, Simmental, PO" class="w-full min-h-[48px] rounded-md bg-surface-canvas border border-outline-variant px-md text-body-md text-on-surface focus:border-navy-primary focus:ring-navy-primary">
+          </label>
+          <div class="flex flex-wrap gap-xs" aria-label="Pilihan ras cepat">
+            <button type="button" class="px-md py-xs rounded-full bg-navy-primary text-on-navy-primary min-h-8">
+              <span data-design-text-token="label-sm" class="text-label-sm">Limousin</span>
+            </button>
+            <button type="button" class="px-md py-xs rounded-full bg-surface-canvas text-on-surface-muted min-h-8">
+              <span data-design-text-token="label-sm" class="text-label-sm">Simmental</span>
+            </button>
+            <button type="button" class="px-md py-xs rounded-full bg-surface-canvas text-on-surface-muted min-h-8">
+              <span data-design-text-token="label-sm" class="text-label-sm">Sapi PO</span>
+            </button>
+            <button type="button" class="px-md py-xs rounded-full bg-surface-canvas text-on-surface-muted min-h-8">
+              <span data-design-text-token="label-sm" class="text-label-sm">Brahman</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Two-Column Age Input (Tahun + Bulan) -->
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="text-label-md text-on-surface">Perkiraan Umur Sapi</span>
+          <div class="grid grid-cols-2 gap-md">
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-muted">Tahun</span>
+              <input type="number" min="0" max="30" value="2" class="w-full min-h-[48px] rounded-md bg-surface-canvas border border-outline-variant px-md text-body-lg text-on-surface tabular-nums focus:border-navy-primary focus:ring-navy-primary">
+            </label>
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-muted">Bulan</span>
+              <input type="number" min="0" max="11" value="3" class="w-full min-h-[48px] rounded-md bg-surface-canvas border border-outline-variant px-md text-body-lg text-on-surface tabular-nums focus:border-navy-primary focus:ring-navy-primary">
+            </label>
+          </div>
+          <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted tabular-nums">Total tercatat: 27 bulan</span>
+        </div>
+      </form>
+
+    </main>
+
+    <!-- Bottom Sticky Save CTA -->
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[360px] bg-surface border-t border-outline-variant px-page-x py-md z-30">
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-sm min-h-[48px] px-xl py-sm rounded-full bg-mint-primary text-on-mint-primary font-headline transition-colors duration-tap-feedback hover:bg-mint-emerald">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+        <span data-design-text-token="label-lg" class="text-label-lg">Simpan Data Sapi</span>
+      </button>
+    </footer>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antrean Rujukan (/dokter) — Smart Livestock</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="70de7a024d264aa4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mint-primary': '#4EE29A',
+        'on-mint-primary': '#0F2A3D',
+        'mint-emerald': '#2ECC71',
+        'mint-soft': '#E6F9F0',
+        'on-mint-soft': '#005231',
+        'navy-primary': '#0F2A3D',
+        'on-navy-primary': '#FFFFFF',
+        'navy-muted': '#95AEC6',
+        'cream-banner': '#F2F6E8',
+        'on-cream-banner': '#1A202C',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A202C',
+        'on-surface-muted': '#5B5F5F',
+        'surface-canvas': '#F4F7F6',
+        'surface-container-low': '#EEF1F0',
+        'surface-container': '#E0E3E2',
+        'outline': '#8E9191',
+        'outline-variant': '#E0E3E2',
+        'success': '#008955',
+        'on-success': '#070707',
+        'success-container': '#E6F9F0',
+        'on-success-container': '#005231',
+        'warning': '#B56100',
+        'on-warning': '#060606',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#6E3900',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'page-x': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '120ms',
+        'sheet-enter': '240ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'sheet-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Red+Hat+Mono:wght@500&amp;family=Wix+Madefor+Display:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+  <div class="max-w-[360px] mx-auto min-h-screen bg-surface-canvas flex flex-col pb-xl">
+
+    <!-- Top Header -->
+    <header class="px-page-x pt-lg pb-md flex items-center justify-between gap-sm">
+      <div class="flex flex-col">
+        <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-muted">Dokter Hewan Siaga</span>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Antrean Rujukan</h1>
+      </div>
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAF4zm31PDUSs39IrANzTCQe5TqtE2aUW4rY5r7_dmrmRtNCFUv4h5qGDRAWqx0glnry7S-FWkR6RMWGcb0J3iA7pY01KK3hZ0A38C2Sb4VKKh6MenS71zDqTj6zyg172srBu0M8pM-Q0_l4rVEMIDxUjao-p_DF4cKbMzatWNWuISxCeQar1SD_3TDGBkXHOv6CAf9dMFNTJIMh281E1v_rQGDUkQVzqmOvLcRaFvGicVO" alt="Drh. Hendra Wijaya" class="w-11 h-11 rounded-full object-cover border-2 border-surface shrink-0" data-stitch-original-src="c3bafaea3aac661d===../../images/vet_avatar.jpg">
+    </header>
+
+    <!-- Horizontal Filter Tabs -->
+    <main class="px-page-x flex flex-col gap-lg flex-1">
+      <!-- COMPONENT: tabs-horizontal -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+        <div role="tablist" aria-label="Filter Status Rujukan" class="flex items-center gap-sm overflow-x-auto pb-xs">
+          <button role="tab" id="tab-menunggu" aria-selected="true" aria-controls="panel-menunggu" tabindex="0" onclick="switchTab(&#39;menunggu&#39;)" class="px-lg py-sm rounded-full bg-navy-primary text-on-navy-primary font-headline whitespace-nowrap min-h-[40px]">
+            <span data-design-text-token="label-md" class="text-label-md">Menunggu (4)</span>
+          </button>
+          <button role="tab" id="tab-dikonfirmasi" aria-selected="false" aria-controls="panel-dikonfirmasi" tabindex="-1" onclick="switchTab(&#39;dikonfirmasi&#39;)" class="px-lg py-sm rounded-full bg-surface text-on-surface-muted font-headline whitespace-nowrap min-h-[40px]">
+            <span data-design-text-token="label-md" class="text-label-md">Dikonfirmasi</span>
+          </button>
+          <button role="tab" id="tab-dikoreksi" aria-selected="false" aria-controls="panel-dikoreksi" tabindex="-1" onclick="switchTab(&#39;dikoreksi&#39;)" class="px-lg py-sm rounded-full bg-surface text-on-surface-muted font-headline whitespace-nowrap min-h-[40px]">
+            <span data-design-text-token="label-md" class="text-label-md">Dikoreksi</span>
+          </button>
+        </div>
+
+        <!-- Panel: Menunggu -->
+        <div role="tabpanel" id="panel-menunggu" aria-labelledby="tab-menunggu" class="flex flex-col gap-md mt-md">
+
+          <!-- Referral Card 1 -->
+          <article class="bg-surface rounded-xl p-md flex gap-md items-start">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAv1fJ00ChQKL-P6yTguOwtBrkyi88IRkPp8SsV9UUY-zHr3TLsVLYx59Z8en1dtbDKu0NpNI6PGA36BWVzSQlIn5X8VNeKWFwvSw0EJhbsDs_WNW18Dn4txx6Kxe4s0lq8Hu4Z59zFMTqGUt0edkzQVbk7unMgugyHNvEcA6JuqqMEX3Hmz3Z7HgFCzDzn91BBHJRV6XoqXjZ8aQ_y2ffVle9Jxo-23O-riQHmzKIAQH92QBdOIWBm" alt="Foto moncong Sapi Limousin" class="w-20 h-20 rounded-md object-cover shrink-0" data-stitch-original-src="af38de344af50512===../../images/cow_muzzle_pmk.jpg">
+            <div class="flex flex-col gap-xs flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-xs">
+                <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">Pak Slamet</span>
+                <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-muted tabular-nums">10 mnt lalu</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">0812-3456-7890</span>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-error-container text-on-error-container self-start">
+                <span class="w-2 h-2 rounded-full bg-error" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="text-label-sm">Sapi Limousin • Merah (PMK)</span>
+              </span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Kandang Utara, Desa Sumbermakmur</span>
+            </div>
+          </article>
+
+          <!-- Referral Card 2 -->
+          <article class="bg-surface rounded-xl p-md flex gap-md items-start">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfpa66ISrdr6ag2rnXhckXELAzns_czX1HgbRdwX8TWv7iLW0IB2Y001Mg7EaFlUEL_TbYTcl6p9n8Gk7Q22OU6d8iohlU3Lb-QsQv9_s3vdVvWR6AXDq1EaXqg0tDBzoeGTYZnsJ8Mld5Un3g7Cmnk5oP2xo5zzFpy2eyD4JO5fpHbZBoSUAdESZ1VGmU15MxGZin1q5ajtFJaZUUkwKkya0qDpnaO6ZgcRcNYAaxuUV5BtELTQ" alt="Foto kuku Sapi Simmental" class="w-20 h-20 rounded-md object-cover shrink-0" data-stitch-original-src="030f001f62117989===../../images/cow_hoof_scan.jpg">
+            <div class="flex flex-col gap-xs flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-xs">
+                <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">Ibu Suryani</span>
+                <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-muted tabular-nums">35 mnt lalu</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">0857-9012-3341</span>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-error-container text-on-error-container self-start">
+                <span class="w-2 h-2 rounded-full bg-error" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="text-label-sm">Sapi Simmental • Merah (PMK)</span>
+              </span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Dusun Krajan RT 02, Kec. Widang</span>
+            </div>
+          </article>
+
+          <!-- Referral Card 3 -->
+          <article class="bg-surface rounded-xl p-md flex gap-md items-start">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMUkIGRI3bkVkAyQBnGtdY8q8spQU9w3Ioo-lbt6EzRRdGFH6yBL6n7qijcOydM2jdVRPB-OQI7WsZlbi12LYRabojYI5ub8eG03k-AkQnV0hp1AVxtcsVl2OF3WV0HnHO-avRcgP40vFQqGC37rqn_eSDV2124wNTheFfLe555pcrdx2ExSU8fEA1_EvVX-FC8Q7Qgvf7Cqxh_S5r6PiLGFL2Xj89hUOJzXbEk04iXil5zQo" alt="Foto kulit Sapi PO" class="w-20 h-20 rounded-md object-cover shrink-0" data-stitch-original-src="4099b773bd89eccf===../../images/cow_limousin.jpg">
+            <div class="flex flex-col gap-xs flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-xs">
+                <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">Pak Darmawan</span>
+                <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-muted tabular-nums">1 jam lalu</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">0813-7742-1190</span>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-error-container text-on-error-container self-start">
+                <span class="w-2 h-2 rounded-full bg-error" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="text-label-sm">Sapi PO • Merah (LSD)</span>
+              </span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Desa Ngampel, Dekat Balai Desa</span>
+            </div>
+          </article>
+
+          <!-- Referral Card 4 -->
+          <article class="bg-surface rounded-xl p-md flex gap-md items-start">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCqtnrhSb0mZbGuYAszepYO3ennRkXzO2PeU7TO02_gTjFpvJeSEV7d5OhnjIT1Uc5FdalDhwYR69rINrtKPRKVeS4JBaF2P-a0vYS44W_ywuHgzzViyWIskanRBL5T7rsRRtLyiUJRm_rPPKxi3hdvdk3T14aMbhm1Llr2RLQA-QA9wjAqrf82kyYAE1bCcR5wG51dSvGqw-_CR3NosfOGN4HFFnpIrRBwb74gT_vRDEf3Ewqw6w" alt="Foto Sapi Brahman" class="w-20 h-20 rounded-md object-cover shrink-0" data-stitch-original-src="9c910428f8b87461===../../images/cow_simmental.jpg">
+            <div class="flex flex-col gap-xs flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-xs">
+                <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">Mas Arifin</span>
+                <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-muted tabular-nums">2 jam lalu</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">0821-5534-8820</span>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-error-container text-on-error-container self-start">
+                <span class="w-2 h-2 rounded-full bg-error" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="text-label-sm">Sapi Brahman • Merah (PMK)</span>
+              </span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Kandang Selatan, Desa Plumpang</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Panel: Dikonfirmasi -->
+        <div role="tabpanel" id="panel-dikonfirmasi" aria-labelledby="tab-dikonfirmasi" class="flex flex-col gap-md mt-md" hidden>
+          <article class="bg-surface rounded-xl p-md flex gap-md items-start">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAv1fJ00ChQKL-P6yTguOwtBrkyi88IRkPp8SsV9UUY-zHr3TLsVLYx59Z8en1dtbDKu0NpNI6PGA36BWVzSQlIn5X8VNeKWFwvSw0EJhbsDs_WNW18Dn4txx6Kxe4s0lq8Hu4Z59zFMTqGUt0edkzQVbk7unMgugyHNvEcA6JuqqMEX3Hmz3Z7HgFCzDzn91BBHJRV6XoqXjZ8aQ_y2ffVle9Jxo-23O-riQHmzKIAQH92QBdOIWBm" alt="Sapi Limousin" class="w-20 h-20 rounded-md object-cover shrink-0" data-stitch-original-src="af38de344af50512===../../images/cow_muzzle_pmk.jpg">
+            <div class="flex flex-col gap-xs flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-xs">
+                <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">Pak Hartono</span>
+                <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-muted">Kemarin</span>
+              </div>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container self-start">
+                <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="text-label-sm">Dikonfirmasi • PMK</span>
+              </span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Desa Sumbermakmur</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Panel: Dikoreksi -->
+        <div role="tabpanel" id="panel-dikoreksi" aria-labelledby="tab-dikoreksi" class="flex flex-col gap-md mt-md" hidden>
+          <article class="bg-surface rounded-xl p-md flex gap-md items-start">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMUkIGRI3bkVkAyQBnGtdY8q8spQU9w3Ioo-lbt6EzRRdGFH6yBL6n7qijcOydM2jdVRPB-OQI7WsZlbi12LYRabojYI5ub8eG03k-AkQnV0hp1AVxtcsVl2OF3WV0HnHO-avRcgP40vFQqGC37rqn_eSDV2124wNTheFfLe555pcrdx2ExSU8fEA1_EvVX-FC8Q7Qgvf7Cqxh_S5r6PiLGFL2Xj89hUOJzXbEk04iXil5zQo" alt="Sapi PO" class="w-20 h-20 rounded-md object-cover shrink-0" data-stitch-original-src="4099b773bd89eccf===../../images/cow_limousin.jpg">
+            <div class="flex flex-col gap-xs flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-xs">
+                <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">Ibu Wati</span>
+                <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-muted">2 hari lalu</span>
+              </div>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-warning-container text-on-warning-container self-start">
+                <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="text-label-sm">Dikoreksi • Kuning (Mastitis)</span>
+              </span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Dusun Timur, Kec. Rengel</span>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    function switchTab(name) {
+      const tabs = ['menunggu', 'dikonfirmasi', 'dikoreksi'];
+      tabs.forEach(function (t) {
+        const btn = document.getElementById('tab-' + t);
+        const panel = document.getElementById('panel-' + t);
+        const active = t === name;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.setAttribute('tabindex', active ? '0' : '-1');
+        if (active) {
+          btn.classList.remove('bg-surface', 'text-on-surface-muted');
+          btn.classList.add('bg-navy-primary', 'text-on-navy-primary');
+          panel.removeAttribute('hidden');
+        } else {
+          btn.classList.remove('bg-navy-primary', 'text-on-navy-primary');
+          btn.classList.add('bg-surface', 'text-on-surface-muted');
+          panel.setAttribute('hidden', '');
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

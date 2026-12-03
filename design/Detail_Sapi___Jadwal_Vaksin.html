@@ -1,0 +1,219 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Sapi &amp; Jadwal Vaksin — Smart Livestock</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="70de7a024d264aa4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mint-primary': '#4EE29A',
+        'on-mint-primary': '#0F2A3D',
+        'mint-emerald': '#2ECC71',
+        'mint-soft': '#E6F9F0',
+        'on-mint-soft': '#005231',
+        'navy-primary': '#0F2A3D',
+        'on-navy-primary': '#FFFFFF',
+        'navy-muted': '#95AEC6',
+        'cream-banner': '#F2F6E8',
+        'on-cream-banner': '#1A202C',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A202C',
+        'on-surface-muted': '#5B5F5F',
+        'surface-canvas': '#F4F7F6',
+        'surface-container-low': '#EEF1F0',
+        'surface-container': '#E0E3E2',
+        'outline': '#8E9191',
+        'outline-variant': '#E0E3E2',
+        'success': '#008955',
+        'on-success': '#070707',
+        'success-container': '#E6F9F0',
+        'on-success-container': '#005231',
+        'warning': '#B56100',
+        'on-warning': '#060606',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#6E3900',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'page-x': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '120ms',
+        'sheet-enter': '240ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'sheet-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Red+Hat+Mono:wght@500&amp;family=Wix+Madefor+Display:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+  <div class="max-w-[360px] mx-auto min-h-screen bg-surface-canvas flex flex-col pb-2xl">
+
+    <!-- Top Header -->
+    <header class="px-page-x pt-lg pb-md flex items-center justify-between gap-sm">
+      <!-- COMPONENT: button-icon -->
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Kembali ke Daftar Sapi" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline-variant text-on-surface transition-transform duration-tap-feedback active:scale-95">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chevron_left</span>
+      </button>
+
+      <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Detail Sapi</h1>
+
+      <button type="button" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-mint-primary text-on-mint-primary min-h-9">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_camera</span>
+        <span data-design-text-token="label-sm" class="text-label-sm">Pindai</span>
+      </button>
+    </header>
+
+    <main class="px-page-x flex flex-col gap-xl flex-1">
+
+      <!-- Cow Profile Card -->
+      <section aria-label="Profil Sapi" class="bg-surface rounded-xl p-md flex items-center gap-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMUkIGRI3bkVkAyQBnGtdY8q8spQU9w3Ioo-lbt6EzRRdGFH6yBL6n7qijcOydM2jdVRPB-OQI7WsZlbi12LYRabojYI5ub8eG03k-AkQnV0hp1AVxtcsVl2OF3WV0HnHO-avRcgP40vFQqGC37rqn_eSDV2124wNTheFfLe555pcrdx2ExSU8fEA1_EvVX-FC8Q7Qgvf7Cqxh_S5r6PiLGFL2Xj89hUOJzXbEk04iXil5zQo" alt="Sapi Limousin #01" class="w-20 h-20 rounded-md object-cover shrink-0" data-stitch-original-src="4099b773bd89eccf===../../images/cow_limousin.jpg">
+        <div class="flex flex-col gap-xs flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-xs">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface leading-tight">Sapi Limousin #01</h2>
+          </div>
+          <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted text-balance">Limousin • 2 Thn 3 Bln</p>
+          <!-- COMPONENT: badge-success -->
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container self-start">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="text-label-sm">Sehat</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- Jadwal Vaksinasi -->
+      <section aria-label="Jadwal Vaksinasi" class="flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm pr-md">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Jadwal Vaksinasi</h2>
+          <button type="button" class="inline-flex items-center justify-center gap-xs min-w-[124px] min-h-9 px-md py-xs rounded-full bg-navy-primary text-on-navy-primary shrink-0">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-sm" class="text-label-sm">Tambah</span>
+          </button>
+        </div>
+
+        <!-- Overdue Vaccine Card -->
+        <article class="bg-cream-banner text-on-cream-banner rounded-xl p-md flex items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs min-w-0">
+            <span data-design-text-token="label-sm" class="text-label-sm text-error">Terlambat 2 hari • 1 Des 2026</span>
+            <h3 data-design-text-token="label-lg" class="font-headline text-label-lg text-on-cream-banner">Vaksin PMK (Booster)</h3>
+          </div>
+          <button type="button" class="inline-flex items-center justify-center min-w-[124px] min-h-9 px-md py-xs rounded-full bg-navy-primary text-on-navy-primary shrink-0">
+            <span data-design-text-token="label-sm" class="text-label-sm">Tandai Selesai</span>
+          </button>
+        </article>
+
+        <!-- Upcoming Vaccine Card -->
+        <article class="bg-surface rounded-xl p-md flex items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs min-w-0">
+            <span data-design-text-token="label-sm" class="text-label-sm text-on-warning-container">5 hari lagi • 8 Des 2026</span>
+            <h3 data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">Vaksin Anthrax</h3>
+          </div>
+          <button type="button" class="inline-flex items-center justify-center min-w-[124px] min-h-9 px-md py-xs rounded-full bg-surface-canvas text-on-surface shrink-0">
+            <span data-design-text-token="label-sm" class="text-label-sm">Tandai Selesai</span>
+          </button>
+        </article>
+
+        <!-- Completed Vaccine Card -->
+        <article class="bg-surface rounded-xl p-md flex items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs min-w-0">
+            <span data-design-text-token="label-sm" class="text-label-sm text-on-mint-soft">Selesai • 12 Nov 2026</span>
+            <h3 data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">Vitamin &amp; Obat Cacing</h3>
+          </div>
+          <span class="w-8 h-8 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+          </span>
+        </article>
+      </section>
+
+      <!-- Riwayat Pemindaian -->
+      <section aria-label="Riwayat Pemindaian" class="flex flex-col gap-md">
+        <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Riwayat Pemindaian</h2>
+
+        <article class="bg-surface rounded-xl p-md flex items-center gap-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAv1fJ00ChQKL-P6yTguOwtBrkyi88IRkPp8SsV9UUY-zHr3TLsVLYx59Z8en1dtbDKu0NpNI6PGA36BWVzSQlIn5X8VNeKWFwvSw0EJhbsDs_WNW18Dn4txx6Kxe4s0lq8Hu4Z59zFMTqGUt0edkzQVbk7unMgugyHNvEcA6JuqqMEX3Hmz3Z7HgFCzDzn91BBHJRV6XoqXjZ8aQ_y2ffVle9Jxo-23O-riQHmzKIAQH92QBdOIWBm" alt="Pemindaian mulut 2 hari lalu" class="w-16 h-16 rounded-md object-cover shrink-0" data-stitch-original-src="af38de344af50512===../../images/cow_muzzle_pmk.jpg">
+          <div class="flex flex-col gap-xs flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-xs">
+              <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">Mulut • Curiga PMK</span>
+              <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-muted">2 hari lalu</span>
+            </div>
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-error-container text-on-error-container self-start">
+              <span class="w-2 h-2 rounded-full bg-error" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="text-label-sm">MERAH • Dikonfirmasi Dokter</span>
+            </span>
+          </div>
+        </article>
+
+        <article class="bg-surface rounded-xl p-md flex items-center gap-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMUkIGRI3bkVkAyQBnGtdY8q8spQU9w3Ioo-lbt6EzRRdGFH6yBL6n7qijcOydM2jdVRPB-OQI7WsZlbi12LYRabojYI5ub8eG03k-AkQnV0hp1AVxtcsVl2OF3WV0HnHO-avRcgP40vFQqGC37rqn_eSDV2124wNTheFfLe555pcrdx2ExSU8fEA1_EvVX-FC8Q7Qgvf7Cqxh_S5r6PiLGFL2Xj89hUOJzXbEk04iXil5zQo" alt="Pemindaian kulit 2 minggu lalu" class="w-16 h-16 rounded-md object-cover shrink-0" data-stitch-original-src="4099b773bd89eccf===../../images/cow_limousin.jpg">
+          <div class="flex flex-col gap-xs flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-xs">
+              <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">Kulit • Normal</span>
+              <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-muted">18 Nov</span>
+            </div>
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container self-start">
+              <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="text-label-sm">Hijau • Sehat</span>
+            </span>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+  </div>
+
+
+</body></html>

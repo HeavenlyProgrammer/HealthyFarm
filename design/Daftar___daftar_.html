@@ -1,0 +1,159 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar (/daftar) — Smart Livestock</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="70de7a024d264aa4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mint-primary': '#4EE29A',
+        'on-mint-primary': '#0F2A3D',
+        'mint-emerald': '#2ECC71',
+        'mint-soft': '#E6F9F0',
+        'on-mint-soft': '#005231',
+        'navy-primary': '#0F2A3D',
+        'on-navy-primary': '#FFFFFF',
+        'navy-muted': '#95AEC6',
+        'cream-banner': '#F2F6E8',
+        'on-cream-banner': '#1A202C',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A202C',
+        'on-surface-muted': '#5B5F5F',
+        'surface-canvas': '#F4F7F6',
+        'surface-container-low': '#EEF1F0',
+        'surface-container': '#E0E3E2',
+        'outline': '#8E9191',
+        'outline-variant': '#E0E3E2',
+        'success': '#008955',
+        'on-success': '#070707',
+        'success-container': '#E6F9F0',
+        'on-success-container': '#005231',
+        'warning': '#B56100',
+        'on-warning': '#060606',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#6E3900',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'page-x': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '120ms',
+        'sheet-enter': '240ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'sheet-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Red+Hat+Mono:wght@500&amp;family=Wix+Madefor+Display:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="w-full min-h-screen bg-surface flex flex-col justify-between pb-xl">
+
+    <!-- Top Full-Bleed Panoramic Header Banner (zero gaps) -->
+    <header class="relative w-full">
+      <div class="relative w-full h-44 overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgbifYHXAnT_mT0bxuvtAoSgU8zdlS0mXsDj-zb4d2TLBGdR2T2xDX07jvfYXWXjMGZ2fblhU8OeUwV0Hx70TyvjiTXPqkoJXayvPjaQFJ_pOjQvTZZ96isQmnhuTMphf8jJsY49BmMZn99nowZr6r7rkg7PxBd_m1DURkuw4lp-QcpolO7313ouK-k12B92ftkC_e33GBnBtL_SPi5tOufpAGP73kOaOVR6OZdanuuwXUYodruIzuSg" alt="Ilustrasi peternakan sapi di pagi hari" class="w-full h-full object-cover block" data-stitch-original-src="145d1ee1fbeaa0d9===../../images/farm_dawn_banner.jpg">
+        <div class="absolute inset-0 bg-gradient-to-b from-surface/25 via-transparent to-transparent flex items-center justify-center pb-lg">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBUq_OaPCD_Bt8wtzAe9Qt0Gnj8FvGGW_tkiAiuvl5hQI-dTgSAa6NzOeXj5SrSKOMSE5N-dfyFo-DnBwv1Ra3u92ueYoN1h2zQ0f0OnPG3R5IoFfqxXIHhrmGzjwUMd-4zV4UrbzjkIe_XTyqQw8Fk2Dr49IqvuIASvaZy6ovctFzwLP4Y7Qfv4vqJs9DgxToDTeaPZMQ23gXEBqhXmv899C1X8KpyCxRbAHq5bh_dNzBXRH2TpcMow2C7" alt="Logo Smart Livestock" class="w-40 h-auto object-contain" style="filter: drop-shadow(1.5px 0 0 #ffffff) drop-shadow(-1.5px 0 0 #ffffff) drop-shadow(0 1.5px 0 #ffffff) drop-shadow(0 -1.5px 0 #ffffff);" data-stitch-original-src="7d53aa2506f25e4b===../../images/healthy_farm_logo.png">
+        </div>
+      </div>
+      <div class="bg-surface pt-lg px-page-x text-center flex flex-col gap-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-navy-primary">Daftar</h1>
+        <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted">
+          Sudah punya akun? <a href="#masuk" data-design-text-token="label-lg" class="font-headline text-label-lg text-on-mint-soft hover:underline">Masuk</a>
+        </p>
+      </div>
+    </header>
+
+    <!-- Registration Form -->
+    <main class="max-w-[360px] mx-auto w-full px-page-x pt-lg flex-1 flex flex-col justify-between gap-xl">
+      <form class="flex flex-col gap-md">
+        <!-- Nama Lengkap -->
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="body-lg" class="text-body-lg text-navy-primary font-semibold">Nama Lengkap:</span>
+          <input type="text" placeholder="Contoh: Budi Santoso" class="w-full min-h-[48px] rounded-md bg-surface-canvas border-0 px-md text-body-md text-on-surface placeholder:text-on-surface-muted focus:ring-2 focus:ring-mint-primary">
+        </label>
+
+        <!-- Email -->
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="body-lg" class="text-body-lg text-navy-primary font-semibold">Email:</span>
+          <input type="email" placeholder="budi@peternak.id" class="w-full min-h-[48px] rounded-md bg-surface-canvas border-0 px-md text-body-md text-on-surface placeholder:text-on-surface-muted focus:ring-2 focus:ring-mint-primary">
+        </label>
+
+        <!-- No. HP (Opsional) -->
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="body-lg" class="text-body-lg text-navy-primary font-semibold">No. HP (Opsional):</span>
+          <input type="tel" placeholder="0812xxxxxxxx" class="w-full min-h-[48px] rounded-md bg-surface-canvas border-0 px-md text-body-md text-on-surface tabular-nums placeholder:text-on-surface-muted focus:ring-2 focus:ring-mint-primary">
+        </label>
+
+        <!-- Kata Sandi -->
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="body-lg" class="text-body-lg text-navy-primary font-semibold">Kata Sandi (min. 8 karakter):</span>
+          <input type="password" value="••••••••" placeholder="Minimal 8 karakter" class="w-full min-h-[48px] rounded-md bg-surface-canvas border-0 px-md text-body-md text-on-surface placeholder:text-on-surface-muted focus:ring-2 focus:ring-mint-primary">
+        </label>
+      </form>
+
+      <!-- Bottom Centered Wide Pill Primary Button -->
+      <div class="pt-sm flex justify-center">
+        <button data-component-id="button-navy-arrow" data-component-type="button" data-component-variant="secondary" type="button" aria-label="Lanjutkan Pendaftaran" class="w-full max-w-[240px] inline-flex items-center justify-center min-h-[52px] px-xl rounded-full bg-navy-primary text-mint-primary transition-opacity duration-tap-feedback hover:opacity-90">
+          <span class="material-symbols-outlined text-[26px]" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+    </main>
+
+  </div>
+
+
+</body></html>

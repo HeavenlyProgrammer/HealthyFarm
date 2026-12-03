@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riwayat Pemindaian — Smart Livestock</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="70de7a024d264aa4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mint-primary': '#4EE29A',
+        'on-mint-primary': '#0F2A3D',
+        'mint-emerald': '#2ECC71',
+        'mint-soft': '#E6F9F0',
+        'on-mint-soft': '#005231',
+        'navy-primary': '#0F2A3D',
+        'on-navy-primary': '#FFFFFF',
+        'navy-muted': '#95AEC6',
+        'cream-banner': '#F2F6E8',
+        'on-cream-banner': '#1A202C',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A202C',
+        'on-surface-muted': '#5B5F5F',
+        'surface-canvas': '#F4F7F6',
+        'surface-container-low': '#EEF1F0',
+        'surface-container': '#E0E3E2',
+        'outline': '#8E9191',
+        'outline-variant': '#E0E3E2',
+        'success': '#008955',
+        'on-success': '#070707',
+        'success-container': '#E6F9F0',
+        'on-success-container': '#005231',
+        'warning': '#B56100',
+        'on-warning': '#060606',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#6E3900',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'page-x': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '120ms',
+        'sheet-enter': '240ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'sheet-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Red+Hat+Mono:wght@500&amp;family=Wix+Madefor+Display:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+  <div class="max-w-[360px] mx-auto min-h-screen bg-surface-canvas flex flex-col justify-between pb-[96px]">
+
+    <!-- Top Header -->
+    <header class="px-page-x pt-lg pb-md flex items-center justify-between gap-sm">
+      <div class="flex flex-col">
+        <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-muted">Desa Sumbermakmur</span>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Riwayat Pemindaian</h1>
+      </div>
+
+      <!-- COMPONENT: badge-numeric -->
+      <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-mint-soft text-on-mint-soft shrink-0">
+        <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">Sisa 2/3 Kuota</span>
+      </span>
+    </header>
+
+    <main class="px-page-x flex flex-col gap-lg flex-1">
+
+      <!-- Level Filter Pills -->
+      <div class="flex items-center gap-sm overflow-x-auto pb-xs" role="tablist" aria-label="Filter Tingkat Hasil">
+        <button role="tab" aria-selected="true" type="button" class="px-lg py-xs rounded-full bg-navy-primary text-on-navy-primary min-h-9 whitespace-nowrap">
+          <span data-design-text-token="label-sm" class="text-label-sm">Semua (4)</span>
+        </button>
+        <button role="tab" aria-selected="false" type="button" class="px-lg py-xs rounded-full bg-surface text-on-surface-muted min-h-9 whitespace-nowrap">
+          <span data-design-text-token="label-sm" class="text-label-sm">Merah</span>
+        </button>
+        <button role="tab" aria-selected="false" type="button" class="px-lg py-xs rounded-full bg-surface text-on-surface-muted min-h-9 whitespace-nowrap">
+          <span data-design-text-token="label-sm" class="text-label-sm">Kuning</span>
+        </button>
+        <button role="tab" aria-selected="false" type="button" class="px-lg py-xs rounded-full bg-surface text-on-surface-muted min-h-9 whitespace-nowrap">
+          <span data-design-text-token="label-sm" class="text-label-sm">Hijau</span>
+        </button>
+      </div>
+
+      <!-- Scan History List -->
+      <section aria-label="Daftar Riwayat Pemindaian" class="flex flex-col gap-md">
+
+        <!-- Scan 1: Merah / Dikonfirmasi -->
+        <article class="bg-surface rounded-xl p-md flex gap-md items-start">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAv1fJ00ChQKL-P6yTguOwtBrkyi88IRkPp8SsV9UUY-zHr3TLsVLYx59Z8en1dtbDKu0NpNI6PGA36BWVzSQlIn5X8VNeKWFwvSw0EJhbsDs_WNW18Dn4txx6Kxe4s0lq8Hu4Z59zFMTqGUt0edkzQVbk7unMgugyHNvEcA6JuqqMEX3Hmz3Z7HgFCzDzn91BBHJRV6XoqXjZ8aQ_y2ffVle9Jxo-23O-riQHmzKIAQH92QBdOIWBm" alt="Sapi Limousin #01 bagian mulut" class="w-20 h-20 rounded-md object-cover shrink-0" data-stitch-original-src="af38de344af50512===../../images/cow_muzzle_pmk.jpg">
+          <div class="flex flex-col gap-xs flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-xs">
+              <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">Sapi Limousin #01</span>
+              <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-muted">2 hari lalu</span>
+            </div>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Mulut • Curiga PMK (88%)</span>
+            <div class="flex flex-wrap items-center gap-xs pt-xs">
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-error-container text-on-error-container">
+                <span class="w-2 h-2 rounded-full bg-error" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="text-label-sm">MERAH</span>
+              </span>
+              <span data-design-text-token="label-sm" class="text-label-sm text-on-mint-soft">Dikonfirmasi dokter</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Scan 2: Merah / Menunggu -->
+        <article class="bg-surface rounded-xl p-md flex gap-md items-start">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfpa66ISrdr6ag2rnXhckXELAzns_czX1HgbRdwX8TWv7iLW0IB2Y001Mg7EaFlUEL_TbYTcl6p9n8Gk7Q22OU6d8iohlU3Lb-QsQv9_s3vdVvWR6AXDq1EaXqg0tDBzoeGTYZnsJ8Mld5Un3g7Cmnk5oP2xo5zzFpy2eyD4JO5fpHbZBoSUAdESZ1VGmU15MxGZin1q5ajtFJaZUUkwKkya0qDpnaO6ZgcRcNYAaxuUV5BtELTQ" alt="Sapi Simmental #02 bagian kuku" class="w-20 h-20 rounded-md object-cover shrink-0" data-stitch-original-src="030f001f62117989===../../images/cow_hoof_scan.jpg">
+          <div class="flex flex-col gap-xs flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-xs">
+              <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">Sapi Simmental #02</span>
+              <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-muted">3 hari lalu</span>
+            </div>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Kuku • Curiga PMK (79%)</span>
+            <div class="flex flex-wrap items-center gap-xs pt-xs">
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-error-container text-on-error-container">
+                <span class="w-2 h-2 rounded-full bg-error" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="text-label-sm">MERAH</span>
+              </span>
+              <span data-design-text-token="label-sm" class="text-label-sm text-on-warning-container">Menunggu dokter</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Scan 3: Kuning / Dikoreksi -->
+        <article class="bg-surface rounded-xl p-md flex gap-md items-start">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCqtnrhSb0mZbGuYAszepYO3ennRkXzO2PeU7TO02_gTjFpvJeSEV7d5OhnjIT1Uc5FdalDhwYR69rINrtKPRKVeS4JBaF2P-a0vYS44W_ywuHgzzViyWIskanRBL5T7rsRRtLyiUJRm_rPPKxi3hdvdk3T14aMbhm1Llr2RLQA-QA9wjAqrf82kyYAE1bCcR5wG51dSvGqw-_CR3NosfOGN4HFFnpIrRBwb74gT_vRDEf3Ewqw6w" alt="Sapi Simmental #02 bagian ambing" class="w-20 h-20 rounded-md object-cover shrink-0" data-stitch-original-src="9c910428f8b87461===../../images/cow_simmental.jpg">
+          <div class="flex flex-col gap-xs flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-xs">
+              <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">Sapi Simmental #02</span>
+              <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-muted">1 mgg lalu</span>
+            </div>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Ambing • Curiga Mastitis</span>
+            <div class="flex flex-wrap items-center gap-xs pt-xs">
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-warning-container text-on-warning-container">
+                <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="text-label-sm">KUNING</span>
+              </span>
+              <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-muted">Dikoreksi: mastitis</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Scan 4: Hijau / Sehat -->
+        <article class="bg-surface rounded-xl p-md flex gap-md items-start">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMUkIGRI3bkVkAyQBnGtdY8q8spQU9w3Ioo-lbt6EzRRdGFH6yBL6n7qijcOydM2jdVRPB-OQI7WsZlbi12LYRabojYI5ub8eG03k-AkQnV0hp1AVxtcsVl2OF3WV0HnHO-avRcgP40vFQqGC37rqn_eSDV2124wNTheFfLe555pcrdx2ExSU8fEA1_EvVX-FC8Q7Qgvf7Cqxh_S5r6PiLGFL2Xj89hUOJzXbEk04iXil5zQo" alt="Sapi Limousin #01 bagian kulit" class="w-20 h-20 rounded-md object-cover shrink-0" data-stitch-original-src="4099b773bd89eccf===../../images/cow_limousin.jpg">
+          <div class="flex flex-col gap-xs flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-xs">
+              <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">Sapi Limousin #01</span>
+              <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-muted">18 Nov</span>
+            </div>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Kulit • Normal (95%)</span>
+            <div class="flex flex-wrap items-center gap-xs pt-xs">
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container">
+                <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="text-label-sm">HIJAU</span>
+              </span>
+              <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-muted">Tidak ada gejala</span>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar with Floating Center Camera Button (verbatim shell from BerandaPeternak) -->
+    <nav aria-label="Navigasi Utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[360px] bg-surface border-t border-outline-variant px-lg py-sm z-30">
+      <div class="grid grid-cols-5 items-center">
+        <a href="#beranda" class="flex flex-col items-center gap-xs text-on-surface-muted min-h-[44px] justify-center">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="text-label-sm">Beranda</span>
+        </a>
+        <a href="#riwayat" class="flex flex-col items-center gap-xs text-on-mint-soft min-h-[44px] justify-center">
+          <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">history</span>
+          <span data-design-text-token="label-sm" class="text-label-sm">Riwayat</span>
+        </a>
+
+        <!-- Floating Center Scan Button -->
+        <div class="flex justify-center -mt-xl">
+          <button type="button" aria-label="Pindai Sapi Sekarang" class="w-14 h-14 rounded-full bg-navy-primary text-on-navy-primary flex items-center justify-center shadow-md border-4 border-surface transition-transform duration-tap-feedback active:scale-95">
+            <span class="material-symbols-outlined text-[26px]" aria-hidden="true">photo_camera</span>
+          </button>
+        </div>
+
+        <a href="#vaksin" class="flex flex-col items-center gap-xs text-on-surface-muted min-h-[44px] justify-center">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">vaccines</span>
+          <span data-design-text-token="label-sm" class="text-label-sm">Vaksin</span>
+        </a>
+        <a href="#akun" class="flex flex-col items-center gap-xs text-on-surface-muted min-h-[44px] justify-center">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">person</span>
+          <span data-design-text-token="label-sm" class="text-label-sm">Akun</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>

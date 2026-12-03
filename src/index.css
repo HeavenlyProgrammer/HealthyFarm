@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --color-mint-primary: #4EE29A;
+  --color-on-mint-primary: #0F2A3D;
+  --color-mint-emerald: #2ECC71;
+  --color-mint-soft: #E6F9F0;
+  --color-on-mint-soft: #005231;
+  --color-navy-primary: #0F2A3D;
+  --color-on-navy-primary: #FFFFFF;
+  --color-navy-muted: #95AEC6;
+  --color-cream-banner: #F2F6E8;
+  --color-on-cream-banner: #1A202C;
+  --color-surface: #FFFFFF;
+  --color-on-surface: #1A202C;
+  --color-on-surface-muted: #5B5F5F;
+  --color-surface-canvas: #F4F7F6;
+  --color-surface-container-low: #EEF1F0;
+  --color-surface-container: #E0E3E2;
+  --color-outline: #8E9191;
+  --color-outline-variant: #E0E3E2;
+  --color-success: #008955;
+  --color-on-success: #070707;
+  --color-success-container: #E6F9F0;
+  --color-on-success-container: #005231;
+  --color-warning: #B56100;
+  --color-on-warning: #060606;
+  --color-warning-container: #FFEDE3;
+  --color-on-warning-container: #6E3900;
+  --color-error: #BF0715;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFEDEA;
+  --color-on-error-container: #93000B;
+
+  --font-headline: "Wix Madefor Display", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    background-color: #e2e8f0;
+    color: var(--color-on-surface);
+    font-size: 16px;
+    line-height: 1.5;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+  }
+
+  #root {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    background-color: #ffffff;
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.12);
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-headline {
+    font-family: var(--font-headline);
+  }
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  max-width: 430px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
