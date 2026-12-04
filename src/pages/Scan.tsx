@@ -230,6 +230,7 @@ export function Scan() {
                   <div className="flex items-center gap-3 min-w-0">
                     <SafeImage
                       src={selectedCow?.photoUrl || STITCH_IMAGES.cowLimousin}
+                      fallbackSrc={STITCH_IMAGES.cowLimousin}
                       alt={selectedCow?.name || 'Sapi'}
                       className="w-12 h-12 rounded-[14px] object-cover shrink-0"
                       fallbackIcon="pets"

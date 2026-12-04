@@ -46,7 +46,7 @@ export function ForgotPassword() {
             <SafeImage
               src={STITCH_IMAGES.healthyFarmLogo}
               alt="Logo Smart Livestock"
-              className="w-40 h-auto object-contain drop-shadow-[0_0_2px_#ffffff]"
+              className="w-44 h-auto object-contain drop-shadow-[0_0_2px_#ffffff]"
               fallbackIcon="verified"
               fallbackLabel="Smart Livestock"
             />

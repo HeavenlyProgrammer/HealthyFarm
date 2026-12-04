@@ -392,6 +392,7 @@ export function CowList() {
                       <div className="relative rounded-[16px] overflow-hidden bg-[#EEF1F0]">
                         <SafeImage
                           src={cow.photoUrl || fallbackImg}
+                          fallbackSrc={fallbackImg}
                           alt={cow.name}
                           className="w-full h-24 object-cover"
                           fallbackIcon="pets"

@@ -3,22 +3,32 @@ import { MaterialIcon } from './MaterialIcon';
 
 interface SafeImageProps {
   src?: string | null;
+  fallbackSrc?: string;
   alt: string;
   className?: string;
   fallbackIcon?: string;
   fallbackLabel?: string;
 }
 
+function isStaleExternalUrl(url?: string | null): boolean {
+  return Boolean(url && url.startsWith('https://lh3.googleusercontent.com/aida/'));
+}
+
 export function SafeImage({
   src,
+  fallbackSrc,
   alt,
   className = '',
   fallbackIcon = 'pets',
   fallbackLabel,
 }: SafeImageProps) {
-  const [errored, setErrored] = useState(false);
+  const [erroredSrc, setErroredSrc] = useState<string | null>(null);
 
-  if (!src || errored) {
+  const initialSrc = isStaleExternalUrl(src) ? fallbackSrc : src || fallbackSrc;
+  const hasErrored = Boolean(initialSrc && erroredSrc === initialSrc);
+  const effectiveSrc = hasErrored ? fallbackSrc : initialSrc;
+
+  if (!effectiveSrc || (hasErrored && (!fallbackSrc || effectiveSrc === fallbackSrc))) {
     return (
       <div
         role="img"
@@ -37,10 +47,12 @@ export function SafeImage({
 
   return (
     <img
-      src={src}
+      src={effectiveSrc}
       alt={alt}
       referrerPolicy="no-referrer"
-      onError={() => setErrored(true)}
+      onError={() => {
+        if (initialSrc) setErroredSrc(initialSrc);
+      }}
       className={className}
     />
   );

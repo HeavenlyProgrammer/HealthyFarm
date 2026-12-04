@@ -178,7 +178,7 @@ export async function seed(db: Db, photoStore: PhotoStore): Promise<void> {
         'Sapi Limousin #01',
         'Limousin',
         27,
-        'https://lh3.googleusercontent.com/aida/ALJJyrDMUkIGRI3bkVkAyQBnGtdY8q8spQU9w3Ioo-lbt6EzRRdGFH6yBL6n7qijcOydM2jdVRPB-OQI7WsZlbi12LYRabojYI5ub8eG03k-AkQnV0hp1AVxtcsVl2OF3WV0HnHO-avRcgP40vFQqGC37rqn_eSDV2124wNTheFfLe555pcrdx2ExSU8fEA1_EvVX-FC8Q7Qgvf7Cqxh_S5r6PiLGFL2Xj89hUOJzXbEk04iXil5zQo',
+        null,
         hoursAgo(150),
       ]);
       await tx.execute(insertCowSql, [
@@ -187,7 +187,7 @@ export async function seed(db: Db, photoStore: PhotoStore): Promise<void> {
         'Sapi Simmental #02',
         'Simmental',
         20,
-        'https://lh3.googleusercontent.com/aida/ALJJyrCqtnrhSb0mZbGuYAszepYO3ennRkXzO2PeU7TO02_gTjFpvJeSEV7d5OhnjIT1Uc5FdalDhwYR69rINrtKPRKVeS4JBaF2P-a0vYS44W_ywuHgzzViyWIskanRBL5T7rsRRtLyiUJRm_rPPKxi3hdvdk3T14aMbhm1Llr2RLQA-QA9wjAqrf82kyYAE1bCcR5wG51dSvGqw-_CR3NosfOGN4HFFnpIrRBwb74gT_vRDEf3Ewqw6w',
+        null,
         hoursAgo(140),
       ]);
       await tx.execute(insertCowSql, [

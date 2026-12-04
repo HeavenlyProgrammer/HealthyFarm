@@ -175,6 +175,7 @@ export function CowDetail() {
               >
                 <SafeImage
                   src={cow.photoUrl || STITCH_IMAGES.cowLimousin}
+                  fallbackSrc={STITCH_IMAGES.cowLimousin}
                   alt={cow.name}
                   className="w-20 h-20 rounded-[16px] object-cover shrink-0"
                   fallbackIcon="pets"
