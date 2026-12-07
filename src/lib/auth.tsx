@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { getStoredToken, request, setStoredToken } from './api';
+import { request, setStoredToken } from './api';
 
 export type UserRole = 'peternak' | 'dokter_hewan' | 'admin';
 
@@ -43,12 +43,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState<boolean>(true);
 
   const refreshUser = useCallback(async () => {
-    const token = getStoredToken();
-    if (!token) {
-      setUser(null);
-      setLoading(false);
-      return;
-    }
     try {
       const data = await request<{ user: User }>('/api/auth/me');
       setUser(data.user);
@@ -95,6 +89,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const logout = useCallback(() => {
     setStoredToken(null);
     setUser(null);
+    void request('/api/auth/logout', { method: 'POST' }).catch(() => {});
   }, []);
 
   const setUserDirect = useCallback((u: User) => {

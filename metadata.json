@@ -1,6 +1,5 @@
 {
   "name": "Smart Livestock",
-  "description": "Prototipe deteksi dini penyakit ternak sapi berbasis AI untuk peternak, dokter hewan, dan dinas peternakan.",
-  "requestFramePermissions": ["camera", "geolocation"],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "description": "Prototipe deteksi dini penyakit ternak sapi untuk peternak, dokter hewan, dan dinas peternakan.",
+  "requestFramePermissions": ["camera", "geolocation"]
 }

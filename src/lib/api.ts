@@ -1,4 +1,4 @@
-export const TOKEN_KEY = 'sl_token';
+let inMemoryToken: string | null = null;
 
 export class ApiError extends Error {
   status: number;
@@ -13,23 +13,11 @@ export class ApiError extends Error {
 }
 
 export function getStoredToken(): string | null {
-  try {
-    return localStorage.getItem(TOKEN_KEY);
-  } catch {
-    return null;
-  }
+  return inMemoryToken;
 }
 
 export function setStoredToken(token: string | null): void {
-  try {
-    if (token) {
-      localStorage.setItem(TOKEN_KEY, token);
-    } else {
-      localStorage.removeItem(TOKEN_KEY);
-    }
-  } catch {
-    // ignore storage errors
-  }
+  inMemoryToken = token;
 }
 
 export interface RequestOptions {
@@ -41,7 +29,9 @@ export interface RequestOptions {
 
 export async function request<T = unknown>(path: string, opts: RequestOptions = {}): Promise<T> {
   const token = getStoredToken();
-  const headers: Record<string, string> = {};
+  const headers: Record<string, string> = {
+    'X-Requested-With': 'SmartLivestock',
+  };
 
   if (token) {
     headers['Authorization'] = `Bearer ${token}`;
@@ -59,6 +49,7 @@ export async function request<T = unknown>(path: string, opts: RequestOptions = 
     method: opts.method ?? (opts.json || opts.formData ? 'POST' : 'GET'),
     headers,
     body,
+    credentials: 'same-origin',
     signal: opts.signal,
   });
 
@@ -88,6 +79,7 @@ export async function fetchPhotoBlobUrl(photoId: string): Promise<string> {
   const token = getStoredToken();
   const res = await fetch(`/api/photos/${photoId}`, {
     headers: token ? { Authorization: `Bearer ${token}` } : {},
+    credentials: 'same-origin',
   });
   if (!res.ok) {
     throw new ApiError(res.status, 'NOT_FOUND', 'Foto gagal dimuat.');

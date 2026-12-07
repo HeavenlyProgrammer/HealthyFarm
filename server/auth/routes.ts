@@ -1,12 +1,16 @@
 import crypto from 'node:crypto';
 import bcrypt from 'bcryptjs';
-import { Router } from 'express';
+import { Router, type Request, type Response } from 'express';
 import rateLimit from 'express-rate-limit';
 import { z } from 'zod';
 import type { Db } from '../db/database.js';
 import { AppError } from '../http/errors.js';
 import { validate } from '../http/validate.js';
-import { requireAuth, type AuthenticatedRequest } from './middleware.js';
+import {
+  requireAuth,
+  SESSION_COOKIE_NAME,
+  type AuthenticatedRequest,
+} from './middleware.js';
 import { signToken, type UserRole } from './token.js';
 
 export interface UserRow {
@@ -64,6 +68,30 @@ const forgotSchema = z.object({
   email: z.string().trim().email('Format email tidak valid.').toLowerCase(),
 });
 
+function setSessionCookie(req: Request, res: Response, token: string): void {
+  const isHttps = req.secure || req.headers['x-forwarded-proto'] === 'https';
+  const attrs = [
+    `${SESSION_COOKIE_NAME}=${encodeURIComponent(token)}`,
+    'Path=/',
+    'HttpOnly',
+    'Max-Age=604800',
+    ...(isHttps ? ['Secure', 'SameSite=None', 'Partitioned'] : ['SameSite=Lax']),
+  ];
+  res.append('Set-Cookie', attrs.join('; '));
+}
+
+function clearSessionCookie(req: Request, res: Response): void {
+  const isHttps = req.secure || req.headers['x-forwarded-proto'] === 'https';
+  const attrs = [
+    `${SESSION_COOKIE_NAME}=`,
+    'Path=/',
+    'HttpOnly',
+    'Max-Age=0',
+    ...(isHttps ? ['Secure', 'SameSite=None', 'Partitioned'] : ['SameSite=Lax']),
+  ];
+  res.append('Set-Cookie', attrs.join('; '));
+}
+
 export function createAuthRouter(opts: {
   db: Db;
   jwtSecret: string;
@@ -118,6 +146,7 @@ export function createAuthRouter(opts: {
       ]))!;
 
       const token = signToken({ id: userRow.id, role: userRow.role }, jwtSecret);
+      setSessionCookie(req, res, token);
       res.status(201).json({ token, user: toUserDto(userRow) });
     } catch (err) {
       next(err);
@@ -142,10 +171,16 @@ export function createAuthRouter(opts: {
       }
 
       const token = signToken({ id: userRow.id, role: userRow.role }, jwtSecret);
+      setSessionCookie(req, res, token);
       res.json({ token, user: toUserDto(userRow) });
     } catch (err) {
       next(err);
     }
+  });
+
+  router.post('/logout', (req, res) => {
+    clearSessionCookie(req, res);
+    res.json({ ok: true });
   });
 
   router.get('/me', requireAuth(jwtSecret), async (req: AuthenticatedRequest, res, next) => {

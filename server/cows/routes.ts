@@ -62,7 +62,20 @@ const createCowSchema = z.object({
     .int('Umur harus bilangan bulat.')
     .min(0, 'Umur tidak boleh negatif.')
     .max(600, 'Umur maksimal 600 bulan.'),
-  photoUrl: z.string().trim().max(500).optional(),
+  photoUrl: z
+    .string()
+    .trim()
+    .max(500)
+    .refine((val) => {
+      if (!val) return true;
+      try {
+        const parsed = new URL(val);
+        return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+      } catch {
+        return false;
+      }
+    }, 'URL foto harus berupa tautan http atau https yang valid.')
+    .optional(),
 });
 
 export function createCowsRouter(opts: { db: Db; jwtSecret: string }): Router {

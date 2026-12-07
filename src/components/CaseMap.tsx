@@ -46,12 +46,21 @@ export function CaseMap({ points }: { points: MapPoint[] }) {
         fillOpacity: 0.92,
       }).addTo(map);
 
-      marker.bindPopup(
-        `<div style="font-family:sans-serif;font-size:13px;">
-          <strong>${pt.level.toUpperCase()}</strong> · ${LABEL_SHORT[pt.label]}<br/>
-          <span>Status: ${pt.status}</span>
-        </div>`,
-      );
+      const popupEl = document.createElement('div');
+      popupEl.style.fontFamily = 'sans-serif';
+      popupEl.style.fontSize = '13px';
+
+      const levelStrong = document.createElement('strong');
+      levelStrong.textContent = pt.level.toUpperCase();
+      popupEl.appendChild(levelStrong);
+      popupEl.appendChild(document.createTextNode(` · ${LABEL_SHORT[pt.label]}`));
+      popupEl.appendChild(document.createElement('br'));
+
+      const statusSpan = document.createElement('span');
+      statusSpan.textContent = `Status: ${pt.status}`;
+      popupEl.appendChild(statusSpan);
+
+      marker.bindPopup(popupEl);
       bounds.extend([pt.lat, pt.lng]);
     }
 

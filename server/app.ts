@@ -10,7 +10,7 @@ import { createReferralsRouter } from './referrals/routes.js';
 import { createPhotoStore, type PhotoStore } from './scans/photoStore.js';
 import { createScansRouter } from './scans/routes.js';
 import { createVaccinationsRouter } from './vaccinations/routes.js';
-import { GeminiClassifier, type Classifier } from './vision/classifier.js';
+import { StaticClassifier, type Classifier } from './vision/classifier.js';
 
 export interface CreateAppOptions {
   db: Db;
@@ -27,13 +27,7 @@ export function createApiApp(opts: CreateAppOptions): {
 } {
   const config = opts.config ?? loadConfig();
   const db = opts.db;
-  const classifier =
-    opts.classifier ??
-    new GeminiClassifier({
-      apiKey: config.geminiApiKey,
-      model: 'gemini-4-hydrogen',
-      timeoutMs: 25000,
-    });
+  const classifier = opts.classifier ?? new StaticClassifier();
   const photoStore = opts.photoStore ?? createPhotoStore(config);
 
   const app = express();

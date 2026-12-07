@@ -14,6 +14,20 @@ function isStaleExternalUrl(url?: string | null): boolean {
   return Boolean(url && url.startsWith('https://lh3.googleusercontent.com/aida/'));
 }
 
+function isSafeImageUrl(url?: string | null): url is string {
+  if (!url) return false;
+  const trimmed = url.trim();
+  if (!trimmed) return false;
+  if (trimmed.startsWith('data:image/svg+xml;utf8,')) return true;
+  if (trimmed.startsWith('/')) return true;
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
 export function SafeImage({
   src,
   fallbackSrc,
@@ -24,11 +38,13 @@ export function SafeImage({
 }: SafeImageProps) {
   const [erroredSrc, setErroredSrc] = useState<string | null>(null);
 
-  const initialSrc = isStaleExternalUrl(src) ? fallbackSrc : src || fallbackSrc;
+  const safePrimary = !isStaleExternalUrl(src) && isSafeImageUrl(src) ? src : undefined;
+  const safeFallback = isSafeImageUrl(fallbackSrc) ? fallbackSrc : undefined;
+  const initialSrc = safePrimary ?? safeFallback;
   const hasErrored = Boolean(initialSrc && erroredSrc === initialSrc);
-  const effectiveSrc = hasErrored ? fallbackSrc : initialSrc;
+  const effectiveSrc = hasErrored ? safeFallback : initialSrc;
 
-  if (!effectiveSrc || (hasErrored && (!fallbackSrc || effectiveSrc === fallbackSrc))) {
+  if (!effectiveSrc || (hasErrored && (!safeFallback || effectiveSrc === safeFallback))) {
     return (
       <div
         role="img"

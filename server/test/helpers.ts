@@ -24,7 +24,6 @@ export function createTestContext() {
       sqlitePath: ':memory:',
       databaseUrl: '',
       jwtSecret: TEST_SECRET,
-      geminiApiKey: 'test-key',
       uploadDir: './tmp-test-uploads',
       supabaseUrl: '',
       supabaseServiceRoleKey: '',

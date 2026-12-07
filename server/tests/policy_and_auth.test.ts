@@ -123,4 +123,39 @@ describe('schema, auth, cows, quota, scans, referrals, admin & seed', () => {
     expect(getByB.status).toBe(404);
     expect(getByB.body.error.code).toBe('NOT_FOUND');
   });
+
+  test('photoUrl dengan skema javascript: ditolak 400 VALIDATION', async () => {
+    const { db, app } = createTestContext();
+    const farmer = await createTestUser(db, { role: 'peternak' });
+    const res = await request(app)
+      .post('/api/cows')
+      .set('Authorization', `Bearer ${farmer.token}`)
+      .send({
+        name: 'Sapi Test',
+        breed: 'Limousin',
+        ageMonths: 12,
+        photoUrl: 'javascript:alert(1)',
+      });
+    expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe('VALIDATION');
+  });
+
+  test('cookie session membutuhkan header X-Requested-With atau Origin yang cocok pada mutasi', async () => {
+    const { db, app } = createTestContext();
+    const farmer = await createTestUser(db, { role: 'peternak' });
+    const cookie = `sl_session=${encodeURIComponent(farmer.token)}`;
+
+    const blocked = await request(app)
+      .post('/api/cows')
+      .set('Cookie', cookie)
+      .send({ name: 'Sapi CSRF', breed: 'PO', ageMonths: 10 });
+    expect(blocked.status).toBe(403);
+
+    const allowed = await request(app)
+      .post('/api/cows')
+      .set('Cookie', cookie)
+      .set('X-Requested-With', 'SmartLivestock')
+      .send({ name: 'Sapi Aman', breed: 'PO', ageMonths: 10 });
+    expect(allowed.status).toBe(201);
+  });
 });

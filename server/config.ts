@@ -6,7 +6,6 @@ export interface AppConfig {
   sqlitePath: string;
   databaseUrl: string;
   jwtSecret: string;
-  geminiApiKey: string;
   uploadDir: string;
   supabaseUrl: string;
   supabaseServiceRoleKey: string;
@@ -36,10 +35,6 @@ export function loadConfig(): AppConfig {
       (isVercel ? '/tmp/smart_livestock.db' : './data/smart_livestock.db'),
     databaseUrl: process.env.DATABASE_URL?.trim() || '',
     jwtSecret,
-    geminiApiKey:
-      process.env.GEMINI_API_KEY?.trim() ||
-      process.env.VISION_API_KEY?.trim() ||
-      '',
     uploadDir:
       process.env.UPLOAD_DIR?.trim() || (isVercel ? '/tmp/uploads' : './uploads'),
     supabaseUrl: process.env.SUPABASE_URL?.trim() || '',
